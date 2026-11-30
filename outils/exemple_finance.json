@@ -1,0 +1,124 @@
+{
+  "devise": "EUR",
+  "investissement_initial": {
+    "valeur": 30000,
+    "statut": "HYPOTHÈSE",
+    "justification": "Valeur fictive d'exemple"
+  },
+  "tresorerie_disponible": {
+    "valeur": 150000,
+    "statut": "HYPOTHÈSE",
+    "justification": "Valeur fictive d'exemple"
+  },
+  "couts_fixes_mensuels": [
+    {
+      "valeur": 12000,
+      "statut": "HYPOTHÈSE",
+      "justification": "Valeur fictive d'exemple",
+      "libelle": "Équipe",
+      "a_partir_du_mois": 1
+    },
+    {
+      "valeur": 1500,
+      "statut": "HYPOTHÈSE",
+      "justification": "Valeur fictive d'exemple",
+      "libelle": "Outils et hébergement",
+      "a_partir_du_mois": 1
+    }
+  ],
+  "scenarios": {
+    "bas": {
+      "arpu_mensuel": {
+        "valeur": 150,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "marge_brute": {
+        "valeur": 0.7,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "cac": {
+        "valeur": 2500,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "churn_mensuel": {
+        "valeur": 0.035,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "nouveaux_clients_par_mois": {
+        "valeur": [
+          2,
+          4,
+          6
+        ],
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      }
+    },
+    "central": {
+      "arpu_mensuel": {
+        "valeur": 200,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "marge_brute": {
+        "valeur": 0.8,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "cac": {
+        "valeur": 1800,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "churn_mensuel": {
+        "valeur": 0.02,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "nouveaux_clients_par_mois": {
+        "valeur": [
+          4,
+          8,
+          12
+        ],
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      }
+    },
+    "haut": {
+      "arpu_mensuel": {
+        "valeur": 250,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "marge_brute": {
+        "valeur": 0.85,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "cac": {
+        "valeur": 1500,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "churn_mensuel": {
+        "valeur": 0.015,
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      },
+      "nouveaux_clients_par_mois": {
+        "valeur": [
+          6,
+          12,
+          18
+        ],
+        "statut": "HYPOTHÈSE",
+        "justification": "Valeur fictive d'exemple"
+      }
+    }
+  }
+}

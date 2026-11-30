@@ -1,0 +1,17 @@
+# Résultats des runs : études, business models, code produit (propres à chaque machine)
+projets/
+
+# Secrets et réglages personnels
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Fichiers système et temporaires
+.DS_Store
+__pycache__/
+*.pyc
+*.log
