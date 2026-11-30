@@ -39,6 +39,20 @@ class Installation(unittest.TestCase):
         for attendu in ("name: harnais", "disable-model-invocation: true", "disallowed-tools: Skill"):
             self.assertIn(attendu, entete)
 
+    def test_trois_modes_et_budgets_express(self):
+        ig.installer(self.cible)
+        commande = self.texte("skills/harnais/SKILL.md")
+        for attendu in ("**Express (par défaut)**", "## Mode express (par défaut)", "## Mode challenge", "# Mode complet",
+                        "harnais-projets/<nouveau-slug>/", "réglé sur `sonnet`"):
+            self.assertIn(attendu, commande)
+        self.assertLess(commande.index("## Mode express (par défaut)"), commande.index("## Phase 1 :"))
+        for a in AGENTS:
+            if a != "acheteur-simule":
+                self.assertIn("S'applique seulement quand la consigne commence par `MODE EXPRESS`",
+                              self.texte("agents/harnais-%s.md" % a), a)
+        # le CEO garde Fable dans sa définition : seul le mode express le remplace au lancement
+        self.assertIn("model: claude-fable-5-2", self.texte("agents/harnais-ceo.md"))
+
     def test_aucune_reference_au_dossier_source(self):
         ig.installer(self.cible)
         for p in self.cible.rglob("*.md"):

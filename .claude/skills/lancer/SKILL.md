@@ -1,7 +1,7 @@
 ---
 name: lancer
-description: Lance ou reprend le harnais startup (marché, business model, comité CEO/CTO/PO, programme, développement du MVP) en autonomie après 2 questions.
-argument-hint: "[idée ou secteur, facultatif] | reprendre <slug>"
+description: Harnais startup en autonomie, en trois modes. Express (par défaut, décider vite), challenge (tester un angle d'une étude), complet (jusqu'au développement du MVP).
+argument-hint: "[express] [idée] | challenge <slug> <angles> | complet [idée] | reprendre <slug>"
 disable-model-invocation: true
 disallowed-tools: Skill
 model: claude-sonnet-5-5
@@ -17,8 +17,24 @@ Tu es le chef d'orchestre. Tu délègues le travail de fond aux agents et tu vé
 ## Autonomie du harnais
 N'invoquer aucun autre skill ni plugin (business development, founder-pack, conseil ou autre), même s'il paraît pertinent. Les seuls agents autorisés sont ceux de `.claude/agents/`. Pour lire une méthode du harnais, ouvrir son fichier avec Read. Les agents reçoivent leurs méthodes par préchargement.
 
+## Choix du mode
+Lire le premier mot de la demande :
+
+| Premier mot | Mode |
+|---|---|
+| `complet` | Complet : sections « Phase 1 » à « Phase 6 » |
+| `challenge` | Challenge d'une étude existante |
+| `reprendre` | Reprise d'un run |
+| `express`, tout autre mot ou rien | **Express (par défaut)** : le reste de la demande est l'idée |
+
+Annoncer le mode en une ligne. Si la conversation contient déjà un autre travail, ajouter une fois : « Une nouvelle session consommerait beaucoup moins : l'orchestrateur relit tout l'historique à chaque étape. » puis continuer.
+
+## Sobriété (tous les modes)
+- Entre deux étapes, écrire une ligne au plus. Ne pas résumer les rapports des agents au fil de l'eau.
+- Pour vérifier un livrable, contrôler son existence, sa taille et sa fiche avec une commande ; ne l'ouvrir en entier qu'en cas de doute.
+
 ## Reprise
-Si la demande commence par `reprendre` : lire `projets/<slug>/etat.md` et repartir de la première phase non terminée, sans reposer les questions.
+Si la demande commence par `reprendre` : lire `projets/<slug>/etat.md`, qui indique le mode, et repartir de la première étape non terminée de ce mode, sans reposer les questions. `complet reprendre <slug>` poursuit en mode complet un run express validé.
 
 ## Phase 0 : cadrage (seul moment d'interaction)
 Poser en un seul appel à AskUserQuestion exactement 2 questions :
@@ -27,13 +43,42 @@ Poser en un seul appel à AskUserQuestion exactement 2 questions :
 
 Ne poser aucune autre question ensuite.
 
-Puis créer `projets/<slug>/` (slug : date du jour + sujet court ; ne jamais réutiliser un dossier existant), écrire `00-cadrage.md` (réponses, idée fournie ou « aucune idée imposée », date), `00-hypotheses.md` et `etat.md` (liste des phases avec leur statut). Mettre `etat.md` à jour après chaque phase.
+Puis créer `projets/<slug>/` (slug : date du jour + sujet court ; ne jamais réutiliser un dossier existant), écrire `00-cadrage.md` (réponses, idée fournie ou « aucune idée imposée », date), `00-hypotheses.md` et `etat.md` (mode, puis liste des étapes avec leur statut). Mettre `etat.md` à jour après chaque phase.
 
 ## Règles de délégation
 - Chaque consigne à un agent contient : le chemin du dossier projet, la phase, les fichiers à lire, le fichier à produire, le critère de fin.
 - Lancer en parallèle (un seul message, plusieurs appels Agent) les travaux indépendants. Attendre tous les résultats avant la phase suivante.
 - Après chaque agent, vérifier que le fichier attendu existe et répond au critère. Sinon le relancer une fois avec l'écart précis. Au second échec, noter le blocage dans `etat.md`.
 - Seul l'orchestrateur lance des agents.
+
+## Mode express (par défaut)
+But : décider en une passe si l'idée mérite d'aller plus loin. Après la phase 0 : 5 lancements d'agents, 6 si une correction est justifiée.
+
+**Règles de lancement.** Chaque consigne commence par `MODE EXPRESS` et rappelle le plafond du livrable ; les budgets de la section « Mode express » des règles communes priment sur les minimums des méthodes. Lancer le `ceo` avec le paramètre `model` de l'outil Agent réglé sur `sonnet`. Utiliser le modèle de sa définition seulement si la demande contient `fable`. Ne lancer ni panel, ni comité, ni `cto`, `po`, `techlead` ou `dev`, sauf demande explicite de l'utilisateur.
+
+1. **Marché**, deux `analyste-marche` en parallèle (sans idée imposée, ils repèrent aussi les besoins mal servis du périmètre et le `ceo` choisit à l'étape 2) :
+   - A : `01-marche/marche-concurrence.md` (ordre de grandeur, maturité, concurrents et substituts, prix, règle bloquante) ;
+   - B : `01-marche/clients.md` (douleur avec ses sources, acheteurs, signaux de demande, canaux).
+   Pas de synthèse séparée.
+2. **CEO, une seule passe** : `02-business-model.md` (3 concepts comparés brièvement, concept retenu, modèle, 3 hypothèses à tester) et `02-finance.json`.
+3. **Calcul** (section « Calcul financier »). Entrées invalides : une relance du `ceo`.
+4. **Challenger, une seule passe** : `02-critique.md`, même grille et même porte que la phase 2 du mode complet (la condition chiffrée du verdict `SOUS CONDITIONS` doit figurer dans la version unique du dossier). Pour chaque motif de refus, il indique `CORRIGEABLE SUR PIÈCES` ou `TERRAIN SEULEMENT`, et si une erreur de fait ou de calcul suffit à renverser le verdict.
+5. **Pas de révision**, sauf si le challenger écrit qu'une erreur de fait ou de calcul suffit à elle seule à renverser le verdict : alors une correction du `ceo`, un recalcul et une nouvelle note. Un motif `TERRAIN SEULEMENT` ferme la question : ne rien réécrire. Les autres erreurs sont listées dans le rapport.
+6. **Test terrain** : `ceo` écrit `10-test-terrain.md`.
+7. **Restitution** : `99-rapport-final.md` (800 mots au plus : décision, note, calcul, faits décisifs, erreurs connues non corrigées, ce qui n'a pas été couvert) et `99-actions-humaines.md`. **Arrêt.** Si la porte est franchie, le verdict est « validé pour approfondir » : proposer `complet reprendre <slug>`. Rien n'est développé en express.
+
+## Mode challenge
+Syntaxe : `challenge <slug> <angles contestés>`. But : tester un ou deux angles d'une étude existante sans la refaire. Aucune question : reprendre le cadrage. Slug introuvable ou absent : lister les dossiers de `projets/` et s'arrêter.
+1. Créer un nouveau dossier `projets/<nouveau-slug>/`, avec dans `00-reprise/` des **copies** du cadrage, des hypothèses, du rapport final, du business model, du calcul et de la critique d'origine, et des seuls fichiers de marché utiles aux angles. La demande `challenge <slug>` autorise l'orchestrateur à lire et copier les fichiers du run désigné, par exception au confinement ; les agents ne lisent que le nouveau dossier. Ne pas modifier le run d'origine. Noter dans `00-cadrage.md` les angles tels que l'utilisateur les formule : ce sont des thèses à tester.
+2. Un `analyste-marche` par angle (2 au plus ; regrouper au-delà), en parallèle : `01-marche/angle-N.md`, avec un verdict (confirmé, partiellement, non démontré, contredit) et les faits contraires.
+3. `ceo` : `02-business-model.md` écrit en différences avec l'original, et `02-finance.json`. Puis calcul.
+4. `challenger` : `02-critique.md`, une passe.
+5. `99-rapport-final.md` (800 mots au plus) : réponse à chaque thèse, ce qui change par rapport à la décision d'origine. **Arrêt.**
+
+Les règles de lancement du mode express s'appliquent (consignes `MODE EXPRESS`, `ceo` en `sonnet`).
+
+# Mode complet
+Les phases ci-dessous valent pour le mode complet. La phase 0 et les règles de délégation, ci-dessus, valent aussi pour le mode express.
 
 ## Phase 1 : étude de marché et opportunités
 1. **Sans idée imposée seulement** : un `analyste-marche` écrit `01-marche/panorama.md` (secteurs porteurs du périmètre, changements récents, besoins mal servis) ; puis le `ceo` retient 3 pistes dans `01-marche/pistes.md`. Les analystes les comparent à l'étape 2.

@@ -131,8 +131,8 @@ def generer(cible):
          "Les seuls agents autorisés sont ceux dont le nom commence par `harnais-`."),
         ("Puis créer `projets/<slug>/`",
          "Puis créer, dans le dossier courant, `projets/<slug>/`"),
-        ("`etat.md` (liste des phases avec leur statut).",
-         "`etat.md` (liste des phases avec leur statut). Si `projets/.gitignore` n'existe pas, le créer avec "
+        ("`etat.md` (mode, puis liste des étapes avec leur statut).",
+         "`etat.md` (mode, puis liste des étapes avec leur statut). Si `projets/.gitignore` n'existe pas, le créer avec "
          "la seule ligne `*`, pour que les résultats ne soient pas versionnés par le projet courant. "
          "Donner aux agents le chemin absolu du dossier du run."),
         ("python3 outils/calcul_financier.py ",

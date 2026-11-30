@@ -4,6 +4,18 @@ D'un périmètre de marché à un MVP testé en local, en autonomie après 2 que
 
 Installation sur un serveur et partage : [INSTALLATION.md](INSTALLATION.md).
 
+## Trois modes
+| Commande (`/lancer` dans ce dossier, `/harnais` partout) | Usage | Déroulement |
+|---|---|---|
+| `/harnais <idée>` (**express**, par défaut) | Décider si l'idée mérite d'aller plus loin | 2 analystes → CEO → calcul → Challenger → test terrain, puis arrêt. 5 agents (6 avec une correction) |
+| `/harnais challenge <slug> <angles>` | Tester 1 ou 2 angles d'une étude | 1 analyste par angle → CEO → calcul → Challenger → note de réponse |
+| `/harnais complet <idée>` | Approfondir jusqu'au MVP | Parcours complet décrit plus bas |
+| `/harnais reprendre <slug>` | Reprendre un run | `complet reprendre <slug>` approfondit un express validé |
+
+En express et en challenge : documents plafonnés (2 000 mots au plus) avec une fiche d'une page, recherches limitées, une seule passe de rédaction, ni panel ni comité, CEO en Sonnet (ajouter `fable` à la demande pour garder Fable). Ces budgets sont des **consignes au modèle**, pas des limites techniques.
+
+Repères : le premier run complet a pris environ 106 minutes, avec 36 agents et environ 76 millions de tokens, relectures de cache comprises, dont la moitié pour un orchestrateur lancé dans une conversation déjà très longue. **Lancer le harnais dans une nouvelle session.** Pour l'express, l'objectif est de 35 à 45 minutes et 10 à 15 millions de tokens : `[ESTIMÉ]`, non encore mesuré.
+
 ## `/harnais` : depuis n'importe quel dossier
 ```bash
 python3 outils/installer_global.py
@@ -25,7 +37,7 @@ Cette commande installe `/harnais` et 8 agents `harnais-*` dans `~/.claude` (ou 
 4. Répondre aux 2 questions : géographie, puis B2B ou B2C.
 5. Lire `projets/<slug>/99-rapport-final.md`.
 
-## Déroulement
+## Déroulement du mode complet
 ```
 2 questions
   → Étude de marché (3 spécialistes en parallèle, puis synthèse)

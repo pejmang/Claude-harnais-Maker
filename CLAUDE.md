@@ -52,5 +52,21 @@ Les agents ne partagent que des fichiers. Chaque run vit dans `projets/<slug>/` 
 | `08-recette.md` | po |
 | `99-rapport-final.md`, `99-actions-humaines.md` | orchestrateur |
 
+## Mode express
+S'applique seulement quand la consigne commence par `MODE EXPRESS`. Ces budgets priment sur les minimums et les listes de contenu des méthodes (nombre d'acteurs, d'opportunités, de sources rouvertes, de rubriques). La section « Vérité des faits » et les limites de l'autonomie restent entières.
+
+| Livrable | Plafond |
+|---|---|
+| Étude de marché ou d'angle | 2 000 mots |
+| Business model | 2 000 mots, hors `02-finance.json` |
+| Critique | 1 200 mots |
+| Test terrain | 1 200 mots |
+
+- Recherches et consultations de pages : 25 au plus par analyste, 10 pour le CEO, 10 pour le challenger (dont au moins 3 sources décisives rouvertes). Les compter et annoncer le total.
+- Chaque livrable commence par une section `## Fiche` de 300 mots au plus : verdict, faits décisifs avec source, limites.
+- Lecture : lire d'abord les fiches. N'ouvrir un document en entier que pour vérifier un fait décisif ou pour le travail demandé sur ce document. Le challenger lit en entier le business model et les entrées du calcul.
+- Écriture : composer puis écrire chaque fichier en une fois. Pas de série de retouches.
+- Budget atteint ou point non couvert : le dire dans « Non couvert », ne rien combler par une supposition.
+
 ## Réponses des agents
 Écrire le travail complet dans les fichiers. Répondre à l'orchestrateur en 15 lignes au maximum : verdict, fichiers écrits, points bloquants.
