@@ -4,6 +4,17 @@ D'un périmètre de marché à un MVP testé en local, en autonomie après 2 que
 
 Installation sur un serveur et partage : [INSTALLATION.md](INSTALLATION.md).
 
+## `/harnais` : depuis n'importe quel dossier
+```bash
+python3 outils/installer_global.py
+```
+Cette commande installe `/harnais` et 8 agents `harnais-*` dans `~/.claude` (ou `$CLAUDE_CONFIG_DIR`). Ouvrir ensuite une nouvelle session dans le dossier voulu, puis taper `/harnais`, `/harnais <idée>` ou `/harnais reprendre <slug>`.
+
+- Les résultats vont dans `harnais-projets/<slug>/` **du dossier courant**, avec un `.gitignore` pour ne pas les versionner. La reprise se fait depuis ce même dossier.
+- Les agents ont pour consigne de ne pas lire ni modifier les autres fichiers du dossier courant. C'est une consigne, pas un blocage technique : pour un premier usage, préférer un dossier vide. Un `CLAUDE.md` présent dans ce dossier est aussi chargé et peut influencer le run.
+- Ce dépôt reste la source : après une modification ou un `git pull`, relancer l'installation. Elle refuse d'écraser un fichier qu'elle n'a pas créé ou qui a été retouché à la main.
+- Aperçu : `--dry-run`. Retrait : `--uninstall`.
+
 ## Utilisation
 1. Dans l'application Claude (onglet Code), ouvrir une **nouvelle session sur le dossier `harnais-startup/`**.
 2. Choisir le modèle **Sonnet 5.5, effort high** pour la session (le réglage du skill `/lancer` ne vaut que pour le tour qui le lance), puis le mode de permission (voir plus bas).
@@ -61,7 +72,7 @@ Le harnais n'a besoin d'aucun autre skill ni plugin (ni business development, ni
 
 Tests :
 ```bash
-cd outils && python3 -m unittest test_calcul_financier
+cd outils && python3 -m unittest test_calcul_financier test_installer_global
 ```
 
 ## Origine

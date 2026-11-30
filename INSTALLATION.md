@@ -8,8 +8,14 @@ Remplacez `user@mon-serveur` par votre accès SSH. Chaque bloc indique sur quell
 - Un utilisateur dédié, sans droits administrateur.
 - Un accès Claude donnant les modèles Sonnet 5.5 et Fable 5.2. Sans Fable, mettre `model: claude-sonnet-5-5` dans `.claude/agents/ceo.md`.
 
-## 1. Envoyer le harnais sur votre serveur
-Un dépôt Git hébergé sur votre propre serveur suffit, sans service tiers.
+## 1. Récupérer le harnais sur votre serveur
+**Depuis GitHub (le plus simple)**, sur le serveur :
+```bash
+git clone https://github.com/pejmang/Claude-harnais-Maker.git ~/harnais-startup
+```
+Passer ensuite à la section 2.
+
+**Variante sans GitHub.** Un dépôt Git hébergé sur votre propre serveur suffit, sans service tiers.
 
 Sur le **serveur**, créer le dépôt central :
 ```bash
@@ -75,8 +81,9 @@ git add -A && git commit -m "Mise à jour du harnais"
 ```
 
 ```bash
-git push serveur main
+git push origin main
 ```
+Avec la variante sans GitHub, remplacer `origin` par `serveur`. Avant tout envoi vers un dépôt public, vérifier qu'aucune donnée sensible n'a été ajoutée.
 
 Sur le **serveur** :
 ```bash
@@ -84,6 +91,13 @@ cd ~/harnais-startup && git pull --ff-only
 ```
 
 Modifier le harnais à un seul endroit (le poste). Les runs dans `projets/` ne sont pas touchés.
+
+## `/harnais` depuis n'importe quel dossier (facultatif)
+Sur la machine voulue, dans la copie du dépôt, et à relancer après chaque mise à jour :
+```bash
+python3 outils/installer_global.py
+```
+Puis ouvrir une nouvelle session et taper `/harnais`. Les résultats vont dans `harnais-projets/` du dossier courant : les sauvegarder de là. Voir le [README](README.md).
 
 ## 6. Récupérer les résultats d'un run
 Les dossiers `projets/` ne passent pas par Git. Depuis le **poste**, avec `rsync` installé des deux côtés :
