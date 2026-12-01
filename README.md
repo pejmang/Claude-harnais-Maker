@@ -1,5 +1,7 @@
 # Harnais startup
 
+**Français** · [English](README.en.md)
+
 D'un périmètre de marché à un MVP testé en local, en autonomie après 2 questions.
 
 Installation sur un serveur et partage : [INSTALLATION.md](INSTALLATION.md).

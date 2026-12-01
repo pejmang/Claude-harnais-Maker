@@ -1,5 +1,7 @@
 # Installation et partage
 
+**Français** · [English](INSTALLATION.en.md)
+
 Remplacez `user@mon-serveur` par votre accès SSH. Chaque bloc indique sur quelle machine l'exécuter.
 
 ## Prérequis du serveur
